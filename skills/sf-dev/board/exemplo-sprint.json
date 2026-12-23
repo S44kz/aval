@@ -1,0 +1,12 @@
+{
+  "sprintAtual": {
+    "nome": "Sprint 1",
+    "objetivo": "Mostrar os contatos ativos na página da Conta.",
+    "inicio": "05/01/2026",
+    "fim": "16/01/2026",
+    "duracao": "2 semanas"
+  },
+  "colunas": ["A fazer", "Em andamento", "Em QA", "Correção", "Concluída", "Bloqueada"],
+  "escalaPontos": [1, 2, 3, 5, 8, 13],
+  "historico": []
+}

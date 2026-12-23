@@ -1,0 +1,34 @@
+{
+  "description": "Travas da squad: org só com autorização digitada pelo usuário e cada agente só nos próprios arquivos.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"], "timeout": 10 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"], "timeout": 10 },
+          { "type": "command", "if": "Bash(sf *)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"], "timeout": 10, "onFailure": "block" },
+          { "type": "command", "if": "PowerShell(sf *)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"], "timeout": 10, "onFailure": "block" }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|CronCreate|ScheduleWakeup",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"], "timeout": 10 }
+        ]
+      },
+      {
+        "matcher": "mcp__.*__(deploy_metadata|delete_org|run_apex_test)$",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"], "timeout": 10, "onFailure": "block" }
+        ]
+      }
+    ]
+  }
+}

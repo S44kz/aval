@@ -1,0 +1,64 @@
+<template>
+    <lightning-card title={label.titulo} icon-name="standard:contact">
+        <div class="slds-is-relative slds-p-horizontal_medium">
+            <template lwc:if={carregando}>
+                <div class="slds-p-vertical_xx-large">
+                    <lightning-spinner
+                        data-id="carregando"
+                        alternative-text={label.carregando}
+                        size="small"
+                    ></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:elseif={erroLeitura}>
+                <p data-id="erro" class="slds-text-color_error" role="alert">{label.erroLeitura}</p>
+            </template>
+            <template lwc:elseif={temContatos}>
+                <template lwc:if={limiteExcedido}>
+                    <p
+                        data-id="limite"
+                        class="slds-box slds-box_x-small slds-theme_warning slds-m-bottom_small"
+                        role="status"
+                    >
+                        {label.limiteExcedido}
+                    </p>
+                </template>
+                <lightning-datatable
+                    key-field="id"
+                    data={contatosDaPagina}
+                    columns={colunas}
+                    hide-checkbox-column
+                    aria-label={label.titulo}
+                    onrowaction={tratarAcaoDaLinha}
+                ></lightning-datatable>
+                <template lwc:if={temPaginacao}>
+                    <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center slds-m-top_small">
+                        <lightning-button
+                            data-id="anterior"
+                            label={label.paginaAnterior}
+                            disabled={naPrimeiraPagina}
+                            onclick={irParaPaginaAnterior}
+                        ></lightning-button>
+                        <p data-id="pagina-info" class="slds-m-horizontal_medium" aria-live="polite">{paginaInfo}</p>
+                        <lightning-button
+                            data-id="proxima"
+                            label={label.proximaPagina}
+                            disabled={naUltimaPagina}
+                            onclick={irParaProximaPagina}
+                        ></lightning-button>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else>
+                <p data-id="vazio" role="status">{label.listaVazia}</p>
+            </template>
+            <template lwc:if={salvando}>
+                <lightning-spinner
+                    data-id="salvando"
+                    alternative-text={label.carregando}
+                    size="small"
+                ></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

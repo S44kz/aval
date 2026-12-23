@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>ContatosAtivos_ErroLeitura</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: erro de leitura</shortDescription>
+        <value>Não foi possível carregar os contatos. Se o problema continuar, fale com o administrador.</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ErroSemPermissao</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: sem permissão</shortDescription>
+        <value>Você não tem permissão para inativar contatos.</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ErroContatoIndisponivel</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: contato indisponível</shortDescription>
+        <value>Este contato não existe mais ou você não tem acesso a ele.</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ErroGravacao</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: erro de gravação</shortDescription>
+        <value>O contato não foi inativado. Verifique se você pode editá-lo ou fale com o administrador.</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ErroTitulo</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: título do erro</shortDescription>
+        <value>Não foi possível inativar</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_Titulo</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: título do card</shortDescription>
+        <value>Contatos ativos</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ColunaNome</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: coluna nome</shortDescription>
+        <value>Nome</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ColunaCargo</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: coluna cargo</shortDescription>
+        <value>Cargo</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ColunaEmail</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: coluna e-mail</shortDescription>
+        <value>E-mail</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ColunaAcao</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: coluna ação</shortDescription>
+        <value>Ação</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_BotaoInativar</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: botão Inativar</shortDescription>
+        <value>Inativar</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_BotaoInativarContato</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: dica do botão (0=nome)</shortDescription>
+        <value>Inativar {0}</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ConfirmacaoTitulo</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: título da confirmação</shortDescription>
+        <value>Inativar contato</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ConfirmacaoMensagem</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: confirmação (0=nome)</shortDescription>
+        <value>Deseja inativar {0}? O contato sairá desta lista.</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_Sucesso</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: sucesso (0=nome)</shortDescription>
+        <value>{0} foi inativado.</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_Carregando</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: carregando</shortDescription>
+        <value>Carregando contatos</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ListaVazia</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: lista vazia</shortDescription>
+        <value>Esta conta não tem contatos ativos.</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_PaginaAnterior</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: página anterior</shortDescription>
+        <value>Anterior</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_ProximaPagina</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: próxima página</shortDescription>
+        <value>Próxima</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_PaginaInfo</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: página, total e contatos</shortDescription>
+        <value>Página {0} de {1} ({2} contatos)</value>
+    </labels>
+    <labels>
+        <fullName>ContatosAtivos_LimiteExcedido</fullName>
+        <categories>ContatosAtivos</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Contatos ativos: aviso de limite</shortDescription>
+        <value>Esta conta tem mais de 2.000 contatos ativos. O card mostra os 2.000 primeiros, em ordem de nome.</value>
+    </labels>
+</CustomLabels>

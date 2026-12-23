@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <decisions>
+        <name>Pagamento_completo</name>
+        <label>Pagamento completo</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Pendente</defaultConnectorLabel>
+        <defaultConnector>
+            <targetReference>Marca_aguardando</targetReference>
+        </defaultConnector>
+        <rules>
+            <name>Pago</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ValorPago__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <elementReference>$Record.ValorTotal__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Marca_faturado</targetReference>
+            </connector>
+            <label>Pago</label>
+        </rules>
+    </decisions>
+    <description>Atualiza o status do pedido conforme o pagamento.</description>
+    <interviewLabel>Pedido Atualiza Status {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Pedido Atualiza Status</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Marca_aguardando</name>
+        <label>Marca aguardando</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Aguardando pagamento</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Marca_faturado</name>
+        <label>Marca faturado</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Faturado</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Pagamento_completo</targetReference>
+        </connector>
+        <object>Pedido__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

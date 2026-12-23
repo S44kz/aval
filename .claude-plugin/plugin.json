@@ -1,0 +1,21 @@
+{
+  "name": "aval",
+  "displayName": "Aval",
+  "description": "Squad de agentes para desenvolvimento na plataforma Salesforce, no Claude Code: PM/PA, Tech Lead, dev back-end, dev front-end e QA. Cobre Apex, LWC, Flow e metadata, com backlog, evidências e deploy só com autorização. Em português.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Gustavo Franquim",
+    "url": "https://br.linkedin.com/in/gustavo-franquim"
+  },
+  "license": "MIT",
+  "keywords": [
+    "salesforce",
+    "claude-code",
+    "apex",
+    "lwc",
+    "flow",
+    "agents",
+    "code-review",
+    "pt-br"
+  ]
+}

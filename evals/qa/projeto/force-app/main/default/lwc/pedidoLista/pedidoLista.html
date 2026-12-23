@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Pedidos">
+        <div class="slds-p-horizontal_medium">
+            <lightning-input type="search" label="Buscar" onchange={buscar}></lightning-input>
+            <template for:each={pedidos} for:item="pedido">
+                <div key={pedido.Id} class="slds-box slds-m-top_small">
+                    <p>{pedido.Name} - {pedido.Status__c}</p>
+                    <div class="observacao" data-id={pedido.Id} lwc:dom="manual"></div>
+                    <lightning-button label="Cancelar" data-id={pedido.Id} onclick={cancelar}></lightning-button>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

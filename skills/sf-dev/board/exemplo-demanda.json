@@ -1,0 +1,109 @@
+{
+  "demanda": "contatos-ativos",
+  "ultimaAtualizacao": "05/01/2026 · planejamento",
+  "fonteBacklog": "docs/backlog/contatos-ativos.md",
+  "pastaEvidencias": "docs/backlog/evidencias/contatos-ativos",
+  "execucoes": [],
+  "resumoDemanda": {
+    "titulo": "00 · Resumo da demanda",
+    "objetivo": "Exibir na página da Conta um card com os contatos ativos, ordenados por nome.",
+    "veredito": "",
+    "statusGeral": "Planejado · sem deploy",
+    "solicitante": "Gestão de vendas",
+    "decisoes": [
+      ["Q1", "O que define um contato ativo?", "“O campo Ativo__c marcado”"]
+    ],
+    "prontidao": [
+      ["Acurácia Apex", "sem medição", "100%", "Não executado"],
+      ["Acurácia Jest", "sem medição", "100%", "Não executado"]
+    ],
+    "ressalvas": ["Nenhum teste executado até agora."],
+    "riscos": ["Conta com muitos contatos: a lista precisa de limite."],
+    "pendencias": [
+      ["P1", "Org", "Adicionar o componente à página da Conta depois do deploy", "Aberta"]
+    ],
+    "arquivosEvidencia": []
+  },
+  "cards": [
+    {
+      "id": "T1",
+      "titulo": "Consulta de contatos ativos",
+      "item": "R1",
+      "sprint": "Sprint 1",
+      "coluna": "A fazer",
+      "pontos": 2,
+      "impedimento": "",
+      "status": "A fazer",
+      "responsavel": "sf-dev-backend",
+      "estimativa": "P",
+      "dependeDe": "—",
+      "resumo": "Devolve ao componente os contatos ativos da conta que o usuário tem permissão de ver.",
+      "requisito": "R1: listar os contatos ativos da conta.",
+      "escopo": [
+        "T1.1: método getContatosAtivos(Id contaId), cacheable, com limite de 100 registros.",
+        "T1.2: classe de teste com cenário positivo, vazio, sem permissão e bulk."
+      ],
+      "criterios": [
+        ["CA1.1", "Dado uma conta com contatos ativos e inativos, quando o método é chamado, então só os ativos voltam, em ordem de nome."],
+        ["CA1.2", "Dado um usuário sem leitura em Contact, quando o método é chamado, então recebe uma mensagem amigável, sem detalhe técnico."]
+      ],
+      "arquivos": "ContatosAtivosController.cls, ContatosAtivosControllerTest.cls",
+      "focoQA": "USER_MODE, limite da consulta, mensagem de erro e testes de injection no contaId.",
+      "dod": "Código, testes, -meta.xml e entrega ao sf-qa-reviewer.",
+      "testes": [
+        ["A1", "deveRetornarSomenteAtivosOrdenados", "Apex", "CA1.1"],
+        ["A2", "usuarioSemAcessoRecebeMensagemAmigavel", "Apex", "CA1.2"]
+      ],
+      "semTeste": "",
+      "situacaoCAs": [
+        ["CA1.1", "Não verificado", "Não executado"],
+        ["CA1.2", "Não verificado", "Não executado"]
+      ],
+      "coberturaApex": true,
+      "coberturaJest": false,
+      "parecer": "Ainda não revisado",
+      "observacoes": [],
+      "arquivosEvidencia": []
+    },
+    {
+      "id": "T2",
+      "titulo": "Card de contatos ativos",
+      "item": "R1",
+      "sprint": "Sprint 1",
+      "coluna": "A fazer",
+      "pontos": 3,
+      "impedimento": "",
+      "status": "A fazer",
+      "responsavel": "sf-dev-frontend",
+      "estimativa": "M",
+      "dependeDe": "Contrato Apex da T1",
+      "resumo": "Mostra os contatos ativos na página da Conta, com mensagem própria para lista vazia e para erro.",
+      "requisito": "R1: exibir os contatos ativos na página da Conta.",
+      "escopo": [
+        "T2.1: LWC contatosAtivos para Record Page de Account.",
+        "T2.2: testes Jest de sucesso, lista vazia e erro."
+      ],
+      "criterios": [
+        ["CA2.1", "Dado uma conta com contatos ativos, quando a página abre, então o card mostra os nomes."],
+        ["CA2.2", "Dado uma conta sem contatos ativos, quando a página abre, então o card mostra a mensagem de lista vazia."]
+      ],
+      "arquivos": "contatosAtivos.js, contatosAtivos.html, contatosAtivos.js-meta.xml, __tests__/contatosAtivos.test.js",
+      "focoQA": "Tratamento de data e error no wire, labels e acessibilidade.",
+      "dod": "Código, testes Jest, labels e entrega ao sf-qa-reviewer.",
+      "testes": [
+        ["J1", "exibe os contatos devolvidos pelo wire", "Jest", "CA2.1"],
+        ["J2", "exibe a mensagem de lista vazia", "Jest", "CA2.2"]
+      ],
+      "semTeste": "",
+      "situacaoCAs": [
+        ["CA2.1", "Não verificado", "Não executado"],
+        ["CA2.2", "Não verificado", "Não executado"]
+      ],
+      "coberturaApex": false,
+      "coberturaJest": true,
+      "parecer": "Ainda não revisado",
+      "observacoes": [],
+      "arquivosEvidencia": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>ContatosAtivosController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Inativar_Contato</name>
+    </customPermissions>
+    <description>Ver e inativar contatos no card Contatos ativos da Conta. Não concede edição em Contact, que continua vindo do perfil.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Contact.Ativo__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Gerenciar Contatos Ativos</label>
+</PermissionSet>

@@ -1,0 +1,11 @@
+.DS_Store
+*.log
+node_modules/
+coverage/
+.sf/
+.sfdx/
+.env
+.env.*
+!.env.example
+docs/backlog/evidencias/
+.claude/settings.local.json

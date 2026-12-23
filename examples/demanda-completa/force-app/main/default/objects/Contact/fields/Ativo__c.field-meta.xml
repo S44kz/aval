@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ativo__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Indica se o contato está ativo. Marcado por padrão em contatos novos. O card Contatos ativos da página da Conta mostra só os contatos com este campo marcado.</description>
+    <inlineHelpText>Marcado: o contato aparece no card Contatos ativos da Conta.</inlineHelpText>
+    <label>Ativo</label>
+    <type>Checkbox</type>
+</CustomField>

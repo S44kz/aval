@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title={labels.titulo} icon-name="standard:contact">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={carregando}>
+                <lightning-spinner alternative-text={labels.carregando} size="small"></lightning-spinner>
+            </template>
+            <template lwc:elseif={erro}>
+                <p role="alert">{labels.erro}</p>
+            </template>
+            <template lwc:else>
+                <p>{nome}</p>
+                <lightning-formatted-email value={email}></lightning-formatted-email>
+            </template>
+        </div>
+    </lightning-card>
+</template>
